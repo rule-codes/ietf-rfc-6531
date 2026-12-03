@@ -17,6 +17,10 @@ let package = Package(
             name: "RFC 6531 Foundation Integration",
             targets: ["RFC 6531 Foundation Integration"]
         ),
+        .library(name: "RFC 6531 RFC 2822", targets: ["RFC 6531 RFC 2822"]),
+    ],
+    traits: [
+        .trait(name: "RFC_2822", description: "Conversions between RFC 6531 mailboxes and RFC 2822 address specifications")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
@@ -31,8 +35,17 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-5321", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5890", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-2822", branch: "main"),
     ],
     targets: [
+        .target(
+            name: "RFC 6531 RFC 2822",
+            dependencies: [
+                .target(name: "RFC 6531"),
+                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "RFC 2822", package: "ietf-rfc-2822"),
+            ]
+        ),
         .target(
             name: "RFC 6531",
             dependencies: [
@@ -67,6 +80,14 @@ let package = Package(
                 .product(name: "RFC 5321", package: "ietf-rfc-5321"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "RFC 5890", package: "ietf-rfc-5890"),
+            ]
+        ),
+        .testTarget(
+            name: "RFC 6531 RFC 2822 Tests",
+            dependencies: [
+                .target(name: "RFC 6531 RFC 2822"),
+                .target(name: "RFC 6531"),
+                .product(name: "RFC 2822", package: "ietf-rfc-2822"),
             ]
         ),
         .testTarget(
