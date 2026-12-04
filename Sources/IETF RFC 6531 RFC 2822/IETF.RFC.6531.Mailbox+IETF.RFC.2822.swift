@@ -1,7 +1,7 @@
 #if RFC_2822
     import RFC_1123
     public import RFC_2822
-    public import RFC_6531
+    public import IETF_RFC_6531
 
     extension IETF.RFC.`2822`.AddrSpec {
 

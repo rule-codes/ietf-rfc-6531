@@ -1,11 +1,11 @@
 #if RFC_2822
     import RFC_2822
-    import RFC_6531
-    import RFC_6531_RFC_2822
+    import IETF_RFC_6531
+    import IETF_RFC_6531_RFC_2822
     import Testing
 
     @Suite
-    struct `RFC 6531 RFC 2822 Tests` {
+    struct `IETF.RFC.6531.Mailbox+IETF.RFC.2822 Tests` {
 
         @Test
         func `an address specification round-trips through a mailbox`() throws {

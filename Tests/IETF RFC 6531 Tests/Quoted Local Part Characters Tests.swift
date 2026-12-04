@@ -1,6 +1,6 @@
 import Testing
 
-@testable import RFC_6531
+@testable import IETF_RFC_6531
 
 enum `Quoted Local Part Characters Tests` {}
 

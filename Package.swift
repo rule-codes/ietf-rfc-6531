@@ -12,12 +12,12 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 6531", targets: ["RFC 6531"]),
+        .library(name: "IETF RFC 6531", targets: ["IETF RFC 6531"]),
         .library(
-            name: "RFC 6531 Foundation Integration",
-            targets: ["RFC 6531 Foundation Integration"]
+            name: "IETF RFC 6531 Foundation Integration",
+            targets: ["IETF RFC 6531 Foundation Integration"]
         ),
-        .library(name: "RFC 6531 RFC 2822", targets: ["RFC 6531 RFC 2822"]),
+        .library(name: "IETF RFC 6531 RFC 2822", targets: ["IETF RFC 6531 RFC 2822"]),
     ],
     traits: [
         .trait(name: "RFC_2822", description: "Conversions between RFC 6531 mailboxes and RFC 2822 address specifications")
@@ -39,15 +39,15 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 6531 RFC 2822",
+            name: "IETF RFC 6531 RFC 2822",
             dependencies: [
-                .target(name: "RFC 6531"),
+                .target(name: "IETF RFC 6531"),
                 .product(name: "RFC 1123", package: "ietf-rfc-1123"),
                 .product(name: "RFC 2822", package: "ietf-rfc-2822"),
             ]
         ),
         .target(
-            name: "RFC 6531",
+            name: "IETF RFC 6531",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
@@ -64,17 +64,17 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 6531 Foundation Integration",
+            name: "IETF RFC 6531 Foundation Integration",
             dependencies: [
-                .target(name: "RFC 6531"),
+                .target(name: "IETF RFC 6531"),
                 .product(name: "RFC 1123", package: "ietf-rfc-1123"),
                 .product(name: "RFC 1123 Foundation Integration", package: "ietf-rfc-1123"),
             ]
         ),
         .testTarget(
-            name: "RFC 6531 Tests",
+            name: "IETF RFC 6531 Tests",
             dependencies: [
-                .target(name: "RFC 6531"),
+                .target(name: "IETF RFC 6531"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 1123", package: "ietf-rfc-1123"),
                 .product(name: "RFC 5321", package: "ietf-rfc-5321"),
@@ -83,18 +83,18 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 6531 RFC 2822 Tests",
+            name: "IETF RFC 6531 RFC 2822 Tests",
             dependencies: [
-                .target(name: "RFC 6531 RFC 2822"),
-                .target(name: "RFC 6531"),
+                .target(name: "IETF RFC 6531 RFC 2822"),
+                .target(name: "IETF RFC 6531"),
                 .product(name: "RFC 2822", package: "ietf-rfc-2822"),
             ]
         ),
         .testTarget(
-            name: "RFC 6531 Foundation Integration Tests",
+            name: "IETF RFC 6531 Foundation Integration Tests",
             dependencies: [
-                .target(name: "RFC 6531"),
-                .target(name: "RFC 6531 Foundation Integration"),
+                .target(name: "IETF RFC 6531"),
+                .target(name: "IETF RFC 6531 Foundation Integration"),
                 .product(name: "RFC 1123", package: "ietf-rfc-1123"),
             ]
         ),

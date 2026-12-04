@@ -1,6 +1,6 @@
+public import IETF_RFC_6531
 import RFC_1123
 import RFC_1123_Foundation_Integration
-public import RFC_6531
 
 extension IETF.RFC.`6531`.Mailbox: Encodable, Decodable {
 

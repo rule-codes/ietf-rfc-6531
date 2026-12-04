@@ -1,4 +1,4 @@
-import RFC_6531
+import IETF_RFC_6531
 import Testing
 
 @Suite
