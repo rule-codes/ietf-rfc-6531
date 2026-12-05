@@ -42,8 +42,8 @@ let package = Package(
             name: "IETF RFC 6531 RFC 2822",
             dependencies: [
                 .target(name: "IETF RFC 6531"),
-                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
-                .product(name: "RFC 2822", package: "ietf-rfc-2822"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 2822", package: "ietf-rfc-2822"),
             ]
         ),
         .target(
@@ -53,10 +53,10 @@ let package = Package(
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "INCITS 4 1986", package: "incits-4-1986"),
-                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
-                .product(name: "RFC 5321", package: "ietf-rfc-5321"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5890", package: "ietf-rfc-5890"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 5321", package: "ietf-rfc-5321"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5890", package: "ietf-rfc-5890"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
@@ -67,8 +67,8 @@ let package = Package(
             name: "IETF RFC 6531 Foundation Integration",
             dependencies: [
                 .target(name: "IETF RFC 6531"),
-                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
-                .product(name: "RFC 1123 Foundation Integration", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 1123 Foundation Integration", package: "ietf-rfc-1123"),
             ]
         ),
         .testTarget(
@@ -76,10 +76,10 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 6531"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
-                .product(name: "RFC 5321", package: "ietf-rfc-5321"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5890", package: "ietf-rfc-5890"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 5321", package: "ietf-rfc-5321"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5890", package: "ietf-rfc-5890"),
             ]
         ),
         .testTarget(
@@ -87,7 +87,7 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 6531 RFC 2822"),
                 .target(name: "IETF RFC 6531"),
-                .product(name: "RFC 2822", package: "ietf-rfc-2822"),
+                .product(name: "IETF RFC 2822", package: "ietf-rfc-2822"),
             ]
         ),
         .testTarget(
@@ -95,7 +95,7 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 6531"),
                 .target(name: "IETF RFC 6531 Foundation Integration"),
-                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
             ]
         ),
     ],

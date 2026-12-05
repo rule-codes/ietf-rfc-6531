@@ -1,5 +1,5 @@
 #if RFC_2822
-    import RFC_2822
+    import IETF_RFC_2822
     import IETF_RFC_6531
     import IETF_RFC_6531_RFC_2822
     import Testing

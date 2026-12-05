@@ -1,7 +1,7 @@
 import Foundation
 import IETF_RFC_6531
 import IETF_RFC_6531_Foundation_Integration
-import RFC_1123
+import IETF_RFC_1123
 import Testing
 
 @Suite

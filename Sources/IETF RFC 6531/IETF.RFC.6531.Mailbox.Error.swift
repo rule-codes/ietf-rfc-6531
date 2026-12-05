@@ -1,5 +1,5 @@
-public import RFC_1123
-public import RFC_5890
+public import IETF_RFC_1123
+public import IETF_RFC_5890
 
 extension IETF.RFC.`6531`.Mailbox {
 
@@ -7,7 +7,7 @@ extension IETF.RFC.`6531`.Mailbox {
         case missingAtSign
         case invalidLocalPart(_ underlying: LocalPart.Error)
         case invalidDomain(_ underlying: IETF.RFC.`1123`.Domain.Error)
-        case invalidInternationalizedDomain(_ underlying: IDNA.Error)
+        case invalidInternationalizedDomain(_ underlying: IETF.RFC.`5890`.IDNA.Error)
     }
 }
 

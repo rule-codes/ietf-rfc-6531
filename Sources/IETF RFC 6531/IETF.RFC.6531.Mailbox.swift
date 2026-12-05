@@ -1,8 +1,8 @@
 import ASCII
 public import Byte
 import INCITS_4_1986
-public import RFC_1123
-import RFC_5890
+public import IETF_RFC_1123
+import IETF_RFC_5890
 import Standard_Library_Extensions
 
 extension IETF.RFC.`6531` {
@@ -88,8 +88,8 @@ extension IETF.RFC.`6531`.Mailbox {
             guard let domainText = String(validating: domainOctets, as: UTF8.self) else {
                 throw Error.invalidInternationalizedDomain(.invalidLabel)
             }
-            do throws(IDNA.Error) {
-                asciiDomain = try IDNA.toASCII(domainText).utf8.map(Byte.init(bitPattern:))
+            do throws(IETF.RFC.`5890`.IDNA.Error) {
+                asciiDomain = try IETF.RFC.`5890`.IDNA.toASCII(domainText).utf8.map(Byte.init(bitPattern:))
             } catch {
                 throw Error.invalidInternationalizedDomain(error)
             }
