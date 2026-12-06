@@ -1,9 +1,9 @@
 import Byte
-import IETF_RFC_6531
 import IETF_RFC_1123
 import IETF_RFC_5321
 import IETF_RFC_5322
 import IETF_RFC_5890
+import IETF_RFC_6531
 import Testing
 
 @Suite
