@@ -40,10 +40,14 @@ extension IETF.RFC.`6531`.Mailbox {
 
     public init<Bytes: Swift::Collection>(utf8 bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
+        try self.init(utf8: Array(bytes))
+    }
+
+    public init(utf8 bytes: [Byte]) throws(Error) {
         guard !bytes.isEmpty else { throw Error.missingAtSign }
 
         let displayName: String?
-        let addressBytes: Bytes.SubSequence
+        let addressBytes: ArraySlice<Byte>
 
         if let openAngle = bytes.firstIndex(of: ASCII.Code.lessThanSign.byte),
             let closeAngle = bytes[bytes.index(after: openAngle)...]
@@ -63,7 +67,7 @@ extension IETF.RFC.`6531`.Mailbox {
             addressBytes = bytes[...]
         }
 
-        var lastAt: Bytes.Index?
+        var lastAt: Int?
         for index in addressBytes.indices where addressBytes[index] == ASCII.Code.commercialAt.byte {
             lastAt = index
         }
