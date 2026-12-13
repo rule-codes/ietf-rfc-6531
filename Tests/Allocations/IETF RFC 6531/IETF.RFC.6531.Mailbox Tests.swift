@@ -11,7 +11,7 @@
         @Test
         func `IETF.RFC.6531.Mailbox.init(_:)`() {
             Self.record("IETF.RFC.`6531`.Mailbox.init(_:)", expected: 55) {
-                Benchmark.consume(try? IETF.RFC.`6531`.Mailbox("user@example.com"))
+                do { Benchmark.consume(try IETF.RFC.`6531`.Mailbox("user@example.com")) } catch {}
             }
         }
 
@@ -19,7 +19,7 @@
         func `IETF.RFC.6531.Mailbox.init(utf8:)`() {
             let bytes = "user@example.com".utf8.map(Byte.init(bitPattern:))
             Self.record("IETF.RFC.`6531`.Mailbox.init(utf8:)", expected: 54) {
-                Benchmark.consume(try? IETF.RFC.`6531`.Mailbox(utf8: bytes))
+                do { Benchmark.consume(try IETF.RFC.`6531`.Mailbox(utf8: bytes)) } catch {}
             }
         }
 
@@ -60,7 +60,7 @@
         @Test
         func `IETF.RFC.6531.Mailbox.LocalPart.init(_:)`() {
             Self.record("IETF.RFC.`6531`.Mailbox.LocalPart.init(_:)", expected: 1) {
-                Benchmark.consume(try? IETF.RFC.`6531`.Mailbox.LocalPart("user"))
+                do { Benchmark.consume(try IETF.RFC.`6531`.Mailbox.LocalPart("user")) } catch {}
             }
         }
 
@@ -92,7 +92,7 @@
         func `IETF.RFC.5321.EmailAddress.init(_:)`() throws {
             let mailbox = try IETF.RFC.`6531`.Mailbox("user@example.com")
             Self.record("IETF.RFC.`5321`.EmailAddress.init(_:)", expected: 3) {
-                Benchmark.consume(try? IETF.RFC.`5321`.EmailAddress(mailbox))
+                do { Benchmark.consume(try IETF.RFC.`5321`.EmailAddress(mailbox)) } catch {}
             }
         }
 
@@ -100,7 +100,7 @@
         func `IETF.RFC.5322.Mailbox.init(_:)`() throws {
             let mailbox = try IETF.RFC.`6531`.Mailbox("user@example.com")
             Self.record("IETF.RFC.`5322`.Mailbox.init(_:)", expected: 1) {
-                Benchmark.consume(try? IETF.RFC.`5322`.Mailbox(mailbox))
+                do { Benchmark.consume(try IETF.RFC.`5322`.Mailbox(mailbox)) } catch {}
             }
         }
     }
