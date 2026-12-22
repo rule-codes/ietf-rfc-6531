@@ -59,7 +59,7 @@ extension IETF.RFC.`6531`.Mailbox {
             addressBytes = bytes[bytes.index(after: openAngle)..<closeAngle]
         } else {
             displayName = nil
-            addressBytes = bytes[...]
+            addressBytes = ArraySlice(bytes)
         }
 
         var lastAt: Int?
