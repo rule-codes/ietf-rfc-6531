@@ -1,6 +1,6 @@
 extension IETF.RFC.`6531`.Mailbox.LocalPart {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
         case empty
         case tooLong(_ length: Int)
         case invalidUTF8Atom(_ value: String)
@@ -34,3 +34,5 @@ extension IETF.RFC.`6531`.Mailbox.LocalPart.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6531`.Mailbox.LocalPart.Error: Swift.Hashable {}

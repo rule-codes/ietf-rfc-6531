@@ -3,7 +3,7 @@ public import IETF_RFC_5890
 
 extension IETF.RFC.`6531`.Mailbox {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
         case missingAtSign
         case invalidLocalPart(_ underlying: LocalPart.Error)
         case invalidDomain(_ underlying: IETF.RFC.`1123`.Domain.Error)

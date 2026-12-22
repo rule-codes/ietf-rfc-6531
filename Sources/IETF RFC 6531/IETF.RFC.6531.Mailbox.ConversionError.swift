@@ -3,7 +3,7 @@ public import IETF_RFC_5322
 
 extension IETF.RFC.`6531`.Mailbox {
 
-    public enum ConversionError: Swift::Error, Sendable, Equatable {
+    public enum ConversionError: Swift::Error, Equatable {
         case nonASCIICharacters
 
         case notRepresentableAsRFC5321(_ underlying: IETF.RFC.`5321`.EmailAddress.Error)
