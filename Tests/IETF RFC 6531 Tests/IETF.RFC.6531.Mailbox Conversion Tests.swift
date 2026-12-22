@@ -16,7 +16,7 @@ extension `IETF.RFC.6531.Mailbox Tests` {
 
             #expect(mailbox.address == "jane@example.com")
             #expect(mailbox.displayName == "Jane")
-            #expect(try IETF.RFC.`5322`.Mailbox(mailbox) == rfc5322)
+            #expect(try mailbox.rfc5322 == rfc5322)
         }
 
         @Test
@@ -25,7 +25,7 @@ extension `IETF.RFC.6531.Mailbox Tests` {
             let mailbox = try IETF.RFC.`6531`.Mailbox(rfc5321)
 
             #expect(mailbox.address == "jane@example.com")
-            #expect(try IETF.RFC.`5321`.EmailAddress(mailbox) == rfc5321)
+            #expect(try mailbox.rfc5321 == rfc5321)
         }
     }
 }

@@ -1,27 +1,27 @@
 public import IETF_RFC_5321
 
-extension IETF.RFC.`5321`.EmailAddress {
+extension IETF.RFC.`6531`.Mailbox {
 
-    public init(_ mailbox: IETF.RFC.`6531`.Mailbox) throws(IETF.RFC.`6531`.Mailbox.ConversionError) {
-        guard mailbox.isASCII else {
-            throw IETF.RFC.`6531`.Mailbox.ConversionError.nonASCIICharacters
-        }
-        let localPart: IETF.RFC.`5321`.EmailAddress.LocalPart
-        do throws(IETF.RFC.`5321`.EmailAddress.LocalPart.Error) {
-            localPart = try IETF.RFC.`5321`.EmailAddress.LocalPart(mailbox.localPart.description)
-        } catch {
-            throw IETF.RFC.`6531`.Mailbox.ConversionError.notRepresentableAsRFC5321(
-                .invalidLocalPart(error)
-            )
-        }
-        do throws(IETF.RFC.`5321`.EmailAddress.Error) {
-            self = try IETF.RFC.`5321`.EmailAddress(
-                displayName: mailbox.displayName,
-                localPart: localPart,
-                domain: mailbox.domain
-            )
-        } catch {
-            throw IETF.RFC.`6531`.Mailbox.ConversionError.notRepresentableAsRFC5321(error)
+    public var rfc5321: IETF.RFC.`5321`.EmailAddress {
+        get throws(ConversionError) {
+            guard isASCII else {
+                throw .nonASCIICharacters
+            }
+            let localPart: IETF.RFC.`5321`.EmailAddress.LocalPart
+            do throws(IETF.RFC.`5321`.EmailAddress.LocalPart.Error) {
+                localPart = try IETF.RFC.`5321`.EmailAddress.LocalPart(self.localPart.description)
+            } catch {
+                throw .notRepresentableAsRFC5321(.invalidLocalPart(error))
+            }
+            do throws(IETF.RFC.`5321`.EmailAddress.Error) {
+                return try IETF.RFC.`5321`.EmailAddress(
+                    displayName: displayName,
+                    localPart: localPart,
+                    domain: domain
+                )
+            } catch {
+                throw .notRepresentableAsRFC5321(error)
+            }
         }
     }
 }

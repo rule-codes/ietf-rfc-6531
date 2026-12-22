@@ -33,6 +33,6 @@ struct `README Tests` {
             localPart: try .init("user"),
             domain: try .init("example.com")
         )
-        #expect(try IETF.RFC.`5321`.EmailAddress(ascii).address == "user@example.com")
+        #expect(try ascii.rfc5321.address == "user@example.com")
     }
 }

@@ -268,7 +268,7 @@ struct `IETF.RFC.6531.Mailbox Tests` {
             localPart: try .init("user"),
             domain: try .init("example.com")
         )
-        let converted = try IETF.RFC.`5321`.EmailAddress(mailbox)
+        let converted = try mailbox.rfc5321
         #expect(converted.address == "user@example.com")
         #expect(converted.displayName == "John Doe")
     }
@@ -280,7 +280,7 @@ struct `IETF.RFC.6531.Mailbox Tests` {
             localPart: try .init("user"),
             domain: try .init("example.com")
         )
-        let converted = try IETF.RFC.`5322`.Mailbox(mailbox)
+        let converted = try mailbox.rfc5322
         #expect(converted.address == "user@example.com")
         #expect(converted.displayName == "John Doe")
     }
@@ -292,10 +292,10 @@ struct `IETF.RFC.6531.Mailbox Tests` {
             domain: try .init("example.com")
         )
         #expect(throws: IETF.RFC.`6531`.Mailbox.ConversionError.nonASCIICharacters) {
-            try IETF.RFC.`5321`.EmailAddress(mailbox)
+            try mailbox.rfc5321
         }
         #expect(throws: IETF.RFC.`6531`.Mailbox.ConversionError.nonASCIICharacters) {
-            try IETF.RFC.`5322`.Mailbox(mailbox)
+            try mailbox.rfc5322
         }
     }
 
@@ -307,7 +307,7 @@ struct `IETF.RFC.6531.Mailbox Tests` {
             domain: try .init("example.com")
         )
         #expect(throws: IETF.RFC.`6531`.Mailbox.ConversionError.nonASCIICharacters) {
-            try IETF.RFC.`5321`.EmailAddress(mailbox)
+            try mailbox.rfc5321
         }
     }
 
@@ -320,7 +320,7 @@ struct `IETF.RFC.6531.Mailbox Tests` {
         )
         #expect(mailbox.isASCII)
         #expect(throws: IETF.RFC.`6531`.Mailbox.ConversionError.self) {
-            try IETF.RFC.`5321`.EmailAddress(mailbox)
+            try mailbox.rfc5321
         }
     }
 
@@ -335,7 +335,7 @@ struct `IETF.RFC.6531.Mailbox Tests` {
         )
         #expect(mailbox.isASCII)
         #expect(throws: IETF.RFC.`6531`.Mailbox.ConversionError.self) {
-            try IETF.RFC.`5322`.Mailbox(mailbox)
+            try mailbox.rfc5322
         }
     }
 

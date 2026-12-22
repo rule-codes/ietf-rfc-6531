@@ -89,18 +89,18 @@
         }
 
         @Test
-        func `IETF.RFC.5321.EmailAddress.init(_:)`() throws {
+        func `IETF.RFC.6531.Mailbox.rfc5321`() throws {
             let mailbox = try IETF.RFC.`6531`.Mailbox("user@example.com")
-            Self.record("IETF.RFC.`5321`.EmailAddress.init(_:)", expected: 3) {
-                do { Benchmark.consume(try IETF.RFC.`5321`.EmailAddress(mailbox)) } catch {}
+            Self.record("IETF.RFC.`6531`.Mailbox.rfc5321", expected: 3) {
+                do { Benchmark.consume(try mailbox.rfc5321) } catch {}
             }
         }
 
         @Test
-        func `IETF.RFC.5322.Mailbox.init(_:)`() throws {
+        func `IETF.RFC.6531.Mailbox.rfc5322`() throws {
             let mailbox = try IETF.RFC.`6531`.Mailbox("user@example.com")
-            Self.record("IETF.RFC.`5322`.Mailbox.init(_:)", expected: 1) {
-                do { Benchmark.consume(try IETF.RFC.`5322`.Mailbox(mailbox)) } catch {}
+            Self.record("IETF.RFC.`6531`.Mailbox.rfc5322", expected: 1) {
+                do { Benchmark.consume(try mailbox.rfc5322) } catch {}
             }
         }
     }
