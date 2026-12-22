@@ -44,7 +44,7 @@ extension IETF.RFC.`6531`.Mailbox {
         let displayName: String?
         let addressBytes: ArraySlice<Byte>
 
-        if let openAngle = bytes.firstIndex(of: ASCII.Code.lessThanSign.byte),
+        if let openAngle = Self.openingAngle(bytes),
             let closeAngle = bytes[bytes.index(after: openAngle)...]
                 .firstIndex(of: ASCII.Code.greaterThanSign.byte)
         {
@@ -102,6 +102,26 @@ extension IETF.RFC.`6531`.Mailbox {
         }
 
         self.init(displayName: displayName, localPart: localPart, domain: domain)
+    }
+}
+
+extension IETF.RFC.`6531`.Mailbox {
+
+    private static func openingAngle(_ bytes: [Byte]) -> Int? {
+        var quoted = false
+        var escaped = false
+        for index in bytes.indices {
+            if escaped {
+                escaped = false
+            } else if quoted, bytes[index] == ASCII.Code.reverseSolidus.byte {
+                escaped = true
+            } else if bytes[index] == ASCII.Code.quotationMark.byte {
+                quoted.toggle()
+            } else if !quoted, bytes[index] == ASCII.Code.lessThanSign.byte {
+                return index
+            }
+        }
+        return quoted ? bytes.firstIndex(of: ASCII.Code.lessThanSign.byte) : nil
     }
 }
 

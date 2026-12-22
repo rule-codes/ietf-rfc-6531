@@ -441,4 +441,12 @@ struct `IETF.RFC.6531.Mailbox Tests` {
         let mailbox = try IETF.RFC.`6531`.Mailbox(text)
         #expect(try IETF.RFC.`6531`.Mailbox(mailbox.description) == mailbox)
     }
+
+    @Test
+    func `the quoted name is not read as the address`() throws {
+        let mailbox = try IETF.RFC.`6531`.Mailbox("\"x <y@z.com>\" <a@b.com>")
+
+        #expect(mailbox.address == "a@b.com")
+        #expect(mailbox.displayName == "x <y@z.com>")
+    }
 }
