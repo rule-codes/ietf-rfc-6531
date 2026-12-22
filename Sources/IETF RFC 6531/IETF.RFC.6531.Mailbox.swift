@@ -38,11 +38,6 @@ extension IETF.RFC.`6531`.Mailbox {
         try self.init(utf8: text.utf8.map(Byte.init(bitPattern:)))
     }
 
-    public init<Bytes: Swift::Collection>(utf8 bytes: Bytes) throws(Error)
-    where Bytes.Element == Byte {
-        try self.init(utf8: Array(bytes))
-    }
-
     public init(utf8 bytes: [Byte]) throws(Error) {
         guard !bytes.isEmpty else { throw Error.missingAtSign }
 
