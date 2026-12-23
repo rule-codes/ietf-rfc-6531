@@ -28,3 +28,5 @@ extension IETF.RFC.`6531`.Mailbox.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6531`.Mailbox.Error: Swift.Hashable {}
