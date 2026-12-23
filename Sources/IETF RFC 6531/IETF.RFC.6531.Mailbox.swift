@@ -2,7 +2,7 @@ import ASCII
 public import Byte
 public import IETF_RFC_1123
 import IETF_RFC_5890
-import INCITS_4_1986
+import INCITS_4
 import Standard_Library_Extensions
 
 extension IETF.RFC.`6531` {

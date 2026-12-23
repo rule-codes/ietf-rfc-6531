@@ -30,7 +30,7 @@ let package = Package(
             url: "https://github.com/rule-codes/standard-library-extensions",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/incits-4-1986", branch: "main"),
+        .package(url: "https://github.com/rule-codes/incits-4", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-1123", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5321", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
@@ -52,7 +52,7 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "INCITS 4 1986", package: "incits-4-1986"),
+                .product(name: "INCITS 4", package: "incits-4"),
                 .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
                 .product(name: "IETF RFC 5321", package: "ietf-rfc-5321"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
