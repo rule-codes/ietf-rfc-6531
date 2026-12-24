@@ -1,3 +1,4 @@
+public import IETF_RFC_1123
 public import IETF_RFC_5322
 
 extension IETF.RFC.`6531`.Mailbox {
@@ -35,10 +36,16 @@ extension IETF.RFC.`6531`.Mailbox {
         } catch {
             throw .invalidLocalPart(error)
         }
+        let domain: IETF.RFC.`1123`.Domain
+        do throws(IETF.RFC.`1123`.Domain.Error) {
+            domain = try IETF.RFC.`1123`.Domain(rfc5322.domain.name)
+        } catch {
+            throw .invalidDomain(error)
+        }
         self.init(
             displayName: rfc5322.displayName,
             localPart: localPart,
-            domain: rfc5322.domain
+            domain: domain
         )
     }
 }

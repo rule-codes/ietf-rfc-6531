@@ -20,6 +20,12 @@ extension `IETF.RFC.6531.Mailbox Tests` {
         }
 
         @Test
+        func `a mailbox whose domain is not a host name has no RFC 6531 mailbox`() throws {
+            let rfc5322 = try IETF.RFC.`5322`.Mailbox("jane@my_host.example")
+            #expect(throws: IETF.RFC.`6531`.Mailbox.Error.self) { try IETF.RFC.`6531`.Mailbox(rfc5322) }
+        }
+
+        @Test
         func `an RFC 5321 address becomes an RFC 6531 mailbox and back`() throws {
             let rfc5321 = try IETF.RFC.`5321`.EmailAddress("jane@example.com")
             let mailbox = try IETF.RFC.`6531`.Mailbox(rfc5321)
