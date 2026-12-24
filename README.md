@@ -11,7 +11,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-6531", branch: "main")`
 - `.product(name: "IETF RFC 6531", package: "ietf-rfc-6531")`
 - `.product(name: "IETF RFC 6531 Foundation Integration", package: "ietf-rfc-6531")`
-- `.product(name: "IETF RFC 6531 RFC 2822", package: "ietf-rfc-6531")`
+- `.product(name: "IETF RFC 6531 RFC 2822", package: "ietf-rfc-6531")`, which needs `traits: ["RFC_2822"]` on the `.package` line
 
 ## Products
 
