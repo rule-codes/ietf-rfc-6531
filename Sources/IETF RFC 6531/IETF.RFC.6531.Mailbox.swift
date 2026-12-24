@@ -35,6 +35,7 @@ extension IETF.RFC.`6531` {
 extension IETF.RFC.`6531`.Mailbox {
 
     public init(_ text: some StringProtocol) throws(Error) {
+        guard text.utf8.contains(ASCII.Code.commercialAt.underlying) else { throw Error.missingAtSign }
         try self.init(utf8: text.utf8.map(Byte.init(bitPattern:)))
     }
 
