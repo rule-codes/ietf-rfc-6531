@@ -10,7 +10,7 @@
     extension Allocations {
         @Test
         func `IETF.RFC.6531.Mailbox.init(_:)`() {
-            Self.record("IETF.RFC.`6531`.Mailbox.init(_:)", expected: 55) {
+            Self.record("IETF.RFC.`6531`.Mailbox.init(_: some StringProtocol)", expected: 55) {
                 do { Benchmark.consume(try IETF.RFC.`6531`.Mailbox("user@example.com")) } catch {}
             }
         }
