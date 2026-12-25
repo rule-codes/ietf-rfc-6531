@@ -47,10 +47,15 @@ extension IETF.RFC.`6531`.Mailbox.LocalPart {
                 }
             }
 
-            for atom in bytes.split(separator: UInt8(ascii: "."), omittingEmptySubsequences: false) {
+            var rest = bytes[...]
+            while true {
+                let end = rest.firstIndex(of: UInt8(ascii: ".")) ?? rest.endIndex
+                let atom = rest[..<end]
                 guard Self.isValidUTF8Atom(atom) else {
                     throw Error.invalidUTF8Atom(String(decoding: atom, as: UTF8.self))
                 }
+                guard end != rest.endIndex else { break }
+                rest = rest[rest.index(after: end)...]
             }
 
             self.storage = .utf8DotAtom(text)
