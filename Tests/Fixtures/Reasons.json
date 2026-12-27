@@ -1,5 +1,12 @@
 [
   {
+    "place": "Sources/IETF RFC 6531 Foundation Integration/IETF.RFC.6531.Mailbox+Codable.swift init unseen",
+    "digest": "776fafcb43205599-33cf572c4114cc9b",
+    "claim": "safe",
+    "reason": "KeyedDecodingContainer.decodeIfPresent(_:forKey:) documents no precondition: it gives nil for a missing key or a null, and throws for a value of another type. It gets String.self and the case displayName of the private enum CodingKeys, nothing from the input. The form the tool can follow, contains(_:) and decode(String?.self, forKey:), made decoding a mailbox 12% slower (3839 ns to 4313 ns, five runs each, no overlap).",
+    "writer": 9683
+  },
+  {
     "place": "Sources/IETF RFC 6531/IETF.RFC.6531.Mailbox+IETF.RFC.5321.swift IETF.RFC.`6531`.Mailbox.rfc5321 unrun",
     "digest": "cb1657f4d2096d91",
     "claim": "unreachable",

@@ -13,8 +13,7 @@ extension IETF.RFC.`6531`.Mailbox: Encodable, Decodable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
-            displayName: container.contains(.displayName)
-                ? try container.decode(String?.self, forKey: .displayName) : nil,
+            displayName: try container.decodeIfPresent(String.self, forKey: .displayName),
             localPart: try container.decode(LocalPart.self, forKey: .localPart),
             domain: try container.decode(IETF.RFC.`1123`.Domain.self, forKey: .domain)
         )
