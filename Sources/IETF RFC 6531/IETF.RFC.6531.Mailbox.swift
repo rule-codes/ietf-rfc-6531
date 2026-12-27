@@ -40,47 +40,38 @@ extension IETF.RFC.`6531`.Mailbox {
     }
 
     public init(utf8 bytes: [Byte]) throws(Error) {
-        guard !bytes.isEmpty else { throw Error.missingAtSign }
-
         let displayName: String?
         let addressBytes: ArraySlice<Byte>
 
-        if let openAngle = Self.openingAngle(bytes),
-            let closeAngle = bytes[bytes.index(after: openAngle)...]
-                .firstIndex(of: ASCII.Code.greaterThanSign.byte)
-        {
+        if let angle = Self.angleAddress(bytes) {
             var name = String(
-                String(decoding: bytes[bytes.startIndex..<openAngle], as: UTF8.self)
+                String(decoding: angle.name, as: UTF8.self)
                     .trimming(.ascii.whitespaces)
             )
             if name.count >= 2, name.hasPrefix("\""), name.hasSuffix("\"") {
                 name = Self.unescapedFromQuotedString(String(name.dropFirst().dropLast()))
             }
             displayName = name.isEmpty ? nil : name
-            addressBytes = bytes[bytes.index(after: openAngle)..<closeAngle]
+            addressBytes = angle.address
         } else {
             displayName = nil
             addressBytes = ArraySlice(bytes)
         }
 
-        var lastAt: Int?
-        for index in addressBytes.indices where addressBytes[index] == ASCII.Code.commercialAt.byte {
-            lastAt = index
-        }
-        guard let atIndex = lastAt else {
+        guard let atIndex = addressBytes.lastIndex(of: ASCII.Code.commercialAt.byte) else {
             throw Error.missingAtSign
         }
 
         let localPart: LocalPart
         do throws(LocalPart.Error) {
             localPart = try LocalPart(
-                String(decoding: addressBytes[addressBytes.startIndex..<atIndex], as: UTF8.self)
+                String(decoding: addressBytes[..<atIndex], as: UTF8.self)
             )
         } catch {
             throw Error.invalidLocalPart(error)
         }
 
-        let domainOctets = addressBytes[addressBytes.index(after: atIndex)...].map(UInt8.init(bitPattern:))
+        let domainOctets = addressBytes[atIndex...].dropFirst().map(UInt8.init(bitPattern:))
         let asciiDomain: [Byte]
         if domainOctets.allSatisfy({ $0 < 0x80 }) {
             asciiDomain = domainOctets.map(Byte.init(bitPattern:))
@@ -108,21 +99,29 @@ extension IETF.RFC.`6531`.Mailbox {
 
 extension IETF.RFC.`6531`.Mailbox {
 
-    private static func openingAngle(_ bytes: [Byte]) -> Int? {
+    private static func angleAddress(
+        _ bytes: [Byte]
+    ) -> (name: ArraySlice<Byte>, address: ArraySlice<Byte>)? {
         var quoted = false
         var escaped = false
-        for index in bytes.indices {
+        var name = bytes.prefix { byte in
             if escaped {
                 escaped = false
-            } else if quoted, bytes[index] == ASCII.Code.reverseSolidus.byte {
+            } else if quoted, byte == ASCII.Code.reverseSolidus.byte {
                 escaped = true
-            } else if bytes[index] == ASCII.Code.quotationMark.byte {
-                quoted.toggle()
-            } else if !quoted, bytes[index] == ASCII.Code.lessThanSign.byte {
-                return index
+            } else if byte == ASCII.Code.quotationMark.byte {
+                quoted = !quoted
+            } else if !quoted, byte == ASCII.Code.lessThanSign.byte {
+                return false
             }
+            return true
         }
-        return quoted ? bytes.firstIndex(of: ASCII.Code.lessThanSign.byte) : nil
+        if quoted {
+            name = bytes.prefix { $0 != ASCII.Code.lessThanSign.byte }
+        }
+        let rest = bytes.dropFirst(name.count).dropFirst()
+        guard rest.contains(ASCII.Code.greaterThanSign.byte) else { return nil }
+        return (name, rest.prefix { $0 != ASCII.Code.greaterThanSign.byte })
     }
 }
 

@@ -20,11 +20,7 @@ extension IETF.RFC.`6531`.Mailbox.LocalPart {
         guard byteCount <= Limits.maxUTF8Length else { throw Error.tooLong(byteCount) }
 
         if first == UInt8(ascii: "\"") {
-            guard byteCount >= 2, last == UInt8(ascii: "\"") else {
-                throw Error.invalidQuotedString(text)
-            }
-
-            guard Self.isValidQuotedContent(bytes.dropFirst().dropLast()) else {
+            guard last == UInt8(ascii: "\""), Self.isValidQuotedContent(bytes.dropFirst().dropLast()) else {
                 throw Error.invalidQuotedString(text)
             }
 
@@ -48,15 +44,13 @@ extension IETF.RFC.`6531`.Mailbox.LocalPart {
             }
 
             var rest = bytes[...]
-            while true {
-                let end = rest.firstIndex(of: UInt8(ascii: ".")) ?? rest.endIndex
-                let atom = rest[..<end]
+            repeat {
+                let atom = rest.prefix { $0 != UInt8(ascii: ".") }
                 guard Self.isValidUTF8Atom(atom) else {
                     throw Error.invalidUTF8Atom(String(decoding: atom, as: UTF8.self))
                 }
-                guard end != rest.endIndex else { break }
-                rest = rest[rest.index(after: end)...]
-            }
+                rest = rest.drop { $0 != UInt8(ascii: ".") }.dropFirst()
+            } while !rest.isEmpty
 
             self.storage = .utf8DotAtom(text)
         }
@@ -80,8 +74,6 @@ extension IETF.RFC.`6531`.Mailbox.LocalPart {
 extension IETF.RFC.`6531`.Mailbox.LocalPart {
 
     private static func isValidUTF8Atom(_ bytes: some Swift::Collection<UInt8>) -> Bool {
-        guard !bytes.isEmpty else { return false }
-
         for byte in bytes where byte < 0x80 {
             guard IETF.RFC.`5322`.isAtext(ASCII.Code(byte)) else {
                 return false

@@ -71,4 +71,14 @@ struct `IETF.RFC.6531+Codable Tests` {
             try JSONDecoder().decode(IETF.RFC.`6531`.Mailbox.self, from: encoded)
         }
     }
+
+    @Test
+    func `a null display name is none, and a number is refused`() throws {
+        let null = Data(#"{"displayName":null,"localPart":"user","domain":"example.com"}"#.utf8)
+        #expect(try JSONDecoder().decode(IETF.RFC.`6531`.Mailbox.self, from: null).displayName == nil)
+        let number = Data(#"{"displayName":1,"localPart":"user","domain":"example.com"}"#.utf8)
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(IETF.RFC.`6531`.Mailbox.self, from: number)
+        }
+    }
 }

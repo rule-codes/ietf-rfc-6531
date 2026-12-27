@@ -449,4 +449,17 @@ struct `IETF.RFC.6531.Mailbox Tests` {
         #expect(mailbox.address == "a@b.com")
         #expect(mailbox.displayName == "x <y@z.com>")
     }
+
+    @Test(arguments: ["", "a@b <no-at-sign>", "\"a@b\" <>"])
+    func `bytes without an at sign in the address are refused`(text: String) {
+        #expect(throws: IETF.RFC.`6531`.Mailbox.Error.missingAtSign) {
+            try IETF.RFC.`6531`.Mailbox(utf8: text.utf8.map(Byte.init(bitPattern:)))
+        }
+    }
+
+    @Test
+    func `a quotation mark that opens no quoted name belongs to the name`() throws {
+        #expect(try IETF.RFC.`6531`.Mailbox("\" <user@example.com>").displayName == "\"")
+        #expect(try IETF.RFC.`6531`.Mailbox("5\" pipe <user@example.com>").displayName == "5\" pipe")
+    }
 }

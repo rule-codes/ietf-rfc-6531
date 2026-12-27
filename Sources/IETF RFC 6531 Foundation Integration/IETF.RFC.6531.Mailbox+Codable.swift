@@ -13,7 +13,8 @@ extension IETF.RFC.`6531`.Mailbox: Encodable, Decodable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
-            displayName: try container.decodeIfPresent(String.self, forKey: .displayName),
+            displayName: container.contains(.displayName)
+                ? try container.decode(String?.self, forKey: .displayName) : nil,
             localPart: try container.decode(LocalPart.self, forKey: .localPart),
             domain: try container.decode(IETF.RFC.`1123`.Domain.self, forKey: .domain)
         )
@@ -21,7 +22,9 @@ extension IETF.RFC.`6531`.Mailbox: Encodable, Decodable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(displayName, forKey: .displayName)
+        if let displayName {
+            try container.encode(displayName, forKey: .displayName)
+        }
         try container.encode(localPart, forKey: .localPart)
         try container.encode(domain, forKey: .domain)
     }

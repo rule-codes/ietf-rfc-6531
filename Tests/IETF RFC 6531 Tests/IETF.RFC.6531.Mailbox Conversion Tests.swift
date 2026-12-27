@@ -33,5 +33,14 @@ extension `IETF.RFC.6531.Mailbox Tests` {
             #expect(mailbox.address == "jane@example.com")
             #expect(try mailbox.rfc5321 == rfc5321)
         }
+
+        @Test
+        func `an empty quoted local part of RFC 5321 or 5322 has no RFC 6531 mailbox`() throws {
+            let refusal = IETF.RFC.`6531`.Mailbox.Error.invalidLocalPart(.invalidQuotedString("\"\""))
+            let rfc5321 = try IETF.RFC.`5321`.EmailAddress("\"\"@example.com")
+            #expect(throws: refusal) { try IETF.RFC.`6531`.Mailbox(rfc5321) }
+            let rfc5322 = try IETF.RFC.`5322`.Mailbox("\"\"@example.com")
+            #expect(throws: refusal) { try IETF.RFC.`6531`.Mailbox(rfc5322) }
+        }
     }
 }

@@ -94,9 +94,16 @@ struct `IETF.RFC.6531.Mailbox.LocalPart Tests` {
         }
     }
 
-    @Test(arguments: ["\"unclosed", "\"\"", "\"a\"b\"", "\"line\nbreak\""])
+    @Test(arguments: ["\"", "\"unclosed", "\"\"", "\"a\"b\"", "\"line\nbreak\""])
     func `a malformed quoted string is refused`(text: String) {
         #expect(throws: IETF.RFC.`6531`.Mailbox.LocalPart.Error.invalidQuotedString(text)) {
+            try IETF.RFC.`6531`.Mailbox.LocalPart(text)
+        }
+    }
+
+    @Test(arguments: [("a.(", "("), ("user.b c.d", "b c"), ("用户.名.x@", "x@")])
+    func `the refusal names the atom at fault`(text: String, atom: String) {
+        #expect(throws: IETF.RFC.`6531`.Mailbox.LocalPart.Error.invalidUTF8Atom(atom)) {
             try IETF.RFC.`6531`.Mailbox.LocalPart(text)
         }
     }

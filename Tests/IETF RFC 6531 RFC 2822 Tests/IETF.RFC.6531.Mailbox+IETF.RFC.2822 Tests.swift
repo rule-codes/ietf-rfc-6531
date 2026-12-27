@@ -15,5 +15,21 @@
             #expect(mailbox.address == "john.doe@example.com")
             #expect(try IETF.RFC.`2822`.AddrSpec(mailbox) == addrSpec)
         }
+
+        @Test
+        func `an empty quoted local part or a domain literal has no RFC 6531 mailbox`() throws {
+            let empty = try IETF.RFC.`2822`.AddrSpec(localPart: "\"\"", domain: .init("example.com"))
+            #expect(throws: IETF.RFC.`6531`.Mailbox.Error.invalidLocalPart(.invalidQuotedString("\"\""))) {
+                try IETF.RFC.`6531`.Mailbox(empty)
+            }
+            let literal = try IETF.RFC.`2822`.AddrSpec(localPart: "john", domain: .init("[127.0.0.1]"))
+            let error = try #require(throws: IETF.RFC.`6531`.Mailbox.Error.self) {
+                try IETF.RFC.`6531`.Mailbox(literal)
+            }
+            guard case .invalidDomain = error else {
+                Issue.record("\(error)")
+                return
+            }
+        }
     }
 #endif
