@@ -1,6 +1,7 @@
 import ASCII
 public import Byte
 public import IETF_RFC_1123
+import IETF_RFC_5321
 import IETF_RFC_5890
 import INCITS_4
 import Standard_Library_Extensions
@@ -36,7 +37,7 @@ extension IETF.RFC.`6531`.Mailbox {
 
     public init(_ text: some StringProtocol) throws(Error) {
         guard text.utf8.contains(ASCII.Code.commercialAt.underlying) else { throw Error.missingAtSign }
-        try self.init(utf8: text.utf8.map(Byte.init(bitPattern:)))
+        try self.init(utf8: [Byte](bitPatterns: text.utf8))
     }
 
     public init(utf8 bytes: [Byte]) throws(Error) {
@@ -49,7 +50,7 @@ extension IETF.RFC.`6531`.Mailbox {
                     .trimming(.ascii.whitespaces)
             )
             if name.count >= 2, name.hasPrefix("\""), name.hasSuffix("\"") {
-                name = Self.unescapedFromQuotedString(String(name.dropFirst().dropLast()))
+                name = IETF.RFC.`5321`.EmailAddress.unescapedFromQuotedString(String(name.dropFirst().dropLast()))
             }
             displayName = name.isEmpty ? nil : name
             addressBytes = angle.address
@@ -80,7 +81,7 @@ extension IETF.RFC.`6531`.Mailbox {
                 throw Error.invalidInternationalizedDomain(.invalidLabel)
             }
             do throws(IETF.RFC.`5890`.IDNA.Error) {
-                asciiDomain = try IETF.RFC.`5890`.IDNA.toASCII(domainText).utf8.map(Byte.init(bitPattern:))
+                asciiDomain = try [Byte](bitPatterns: IETF.RFC.`5890`.IDNA.toASCII(domainText).utf8)
             } catch {
                 throw Error.invalidInternationalizedDomain(error)
             }
@@ -149,32 +150,7 @@ extension IETF.RFC.`6531`.Mailbox: CustomStringConvertible {
             return !(code.isLetter || code.isDigit || code.isWhitespace)
         }
 
-        let name = needsQuoting ? "\"\(Self.escapedForQuotedString(displayName))\"" : displayName
+        let name = needsQuoting ? "\"\(IETF.RFC.`5321`.EmailAddress.escapedForQuotedString(displayName))\"" : displayName
         return "\(name) <\(address)>"
-    }
-
-    private static func escapedForQuotedString(_ displayName: String) -> String {
-        var escaped = ""
-        for character in displayName {
-            if character == "\\" || character == "\"" {
-                escaped.append("\\")
-            }
-            escaped.append(character)
-        }
-        return escaped
-    }
-
-    private static func unescapedFromQuotedString(_ content: String) -> String {
-        var unescaped = ""
-        var pending = false
-        for character in content {
-            if !pending && character == "\\" {
-                pending = true
-                continue
-            }
-            unescaped.append(character)
-            pending = false
-        }
-        return unescaped
     }
 }
